@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Prayuj Mhaske – App developer and AI automation</title>
+<meta name="claude:search" content="A personal portfolio website for a freelance mobile app developer and AI automation builder. It shows selected projects with phone screenshots, a surgery calendar mock-up and an agent diagram, a services section, an about section and a contact band. Clean light layout with a cobalt accent. Also known as a developer portfolio or personal site." />
+<meta name="description" content="Prayuj Mhaske builds mobile apps and AI automations for real businesses: a surgery scheduler for a hospital, a music school app, and a team of local AI agents." />
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+<style>
+  @font-face { font-family: "Bricolage Grotesque Variable"; src: url("assets/fonts/bricolage.woff2") format("woff2"); font-weight: 200 800; font-stretch: 75% 100%; font-display: swap; }
+  @font-face { font-family: "Instrument Sans"; src: url("assets/fonts/instrument-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "Instrument Sans"; src: url("assets/fonts/instrument-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+  @font-face { font-family: "Instrument Sans"; src: url("assets/fonts/instrument-600.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+  :root {
+    --paper: #F6F7F9;
+    --card: #FFFFFF;
+    --ink: #161A22;
+    --slate: #5A6170;
+    --line: #DDE1E8;
+    --cobalt: #2F4BFF;
+    --cobalt-soft: #E8ECFF;
+    --marigold: #F2A93B;
+    --night: #221A3D;
+    --display: "Bricolage Grotesque Variable", "Bricolage Grotesque", system-ui, sans-serif;
+    --body: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { animation: none !important; transition: none !important; } }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--cobalt); outline-offset: 3px; border-radius: 6px; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+  /* nav */
+  .nav { position: sticky; top: 0; z-index: 10; background: rgba(246,247,249,0.86); backdrop-filter: blur(10px); border-bottom: 1px solid transparent; }
+  .nav.scrolled { border-bottom-color: var(--line); }
+  .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .brand { font-family: var(--display); font-weight: 700; font-size: 20px; text-decoration: none; letter-spacing: -0.01em; }
+  .nav ul { display: flex; gap: 28px; list-style: none; margin: 0; padding: 0; }
+  .nav ul a { text-decoration: none; color: var(--slate); font-weight: 500; font-size: 15px; }
+  .nav ul a:hover { color: var(--ink); }
+  .nav .cta { background: var(--ink); color: #fff; padding: 9px 16px; border-radius: 999px; text-decoration: none; font-weight: 600; font-size: 15px; }
+  @media (max-width: 760px) { .nav ul { display: none; } }
+
+  /* hero */
+  .hero { padding: 72px 0 88px; }
+  .hero .wrap { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 56px; align-items: center; }
+  .hero h1 { font-family: var(--display); font-weight: 700; font-size: clamp(42px, 6.4vw, 78px); line-height: 0.98; letter-spacing: -0.025em; margin: 0 0 28px; }
+  .hero h1 .soft { color: var(--slate); font-weight: 500; }
+  .hero p.lede { font-size: 20px; color: var(--slate); max-width: 34ch; margin: 0 0 36px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 22px; border-radius: 999px; font-weight: 600; text-decoration: none; font-size: 16px; }
+  .btn.primary { background: var(--cobalt); color: #fff; }
+  .btn.primary:hover { background: #2238E0; }
+  .btn.ghost { border: 1.5px solid var(--line); background: var(--card); }
+  .btn.ghost:hover { border-color: var(--ink); }
+  .facts { display: flex; flex-wrap: wrap; gap: 28px; margin-top: 44px; padding-top: 28px; border-top: 1px solid var(--line); max-width: 560px; }
+  .facts div { font-size: 15px; color: var(--slate); line-height: 1.35; }
+  .facts strong { display: block; font-family: var(--display); font-size: 30px; color: var(--ink); font-weight: 700; letter-spacing: -0.02em; }
+
+  /* phone stack */
+  .stack { position: relative; height: 560px; }
+  .phone { position: absolute; width: 236px; border-radius: 34px; background: #0f0f14; padding: 8px; box-shadow: 0 30px 60px -20px rgba(34,26,61,0.45), 0 0 0 1px rgba(0,0,0,0.06); }
+  .phone img { display: block; width: 100%; border-radius: 27px; }
+  .phone.a { left: 2%; top: 60px; transform: rotate(-7deg); }
+  .phone.b { right: 2%; top: 0; transform: rotate(4deg); z-index: 2; }
+  .stack .tag { position: absolute; z-index: 3; left: 18%; bottom: 0; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 16px; font-size: 14px; box-shadow: 0 10px 30px -12px rgba(22,26,34,0.25); }
+  .stack .tag b { display: block; font-size: 15px; }
+  @media (max-width: 900px) {
+    .hero .wrap { grid-template-columns: 1fr; }
+    .stack { height: 470px; max-width: 420px; }
+    .phone { width: 200px; }
+  }
+
+  /* sections */
+  section { padding: 96px 0; }
+  .sec-head { max-width: 640px; margin-bottom: 56px; }
+  .sec-head h2 { font-family: var(--display); font-size: clamp(32px, 4.4vw, 48px); line-height: 1.05; letter-spacing: -0.03em; margin: 0 0 16px; font-weight: 700; }
+  .sec-head p { color: var(--slate); margin: 0; font-size: 18px; }
+
+  /* projects */
+  .project { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; padding: 56px 0; border-top: 1px solid var(--line); }
+  .project:first-of-type { border-top: 0; padding-top: 0; }
+  .project.flip .visual { order: 2; }
+  .project h3 { font-family: var(--display); font-size: 32px; line-height: 1.1; letter-spacing: -0.02em; margin: 0 0 6px; font-weight: 700; }
+  .project .kind { color: var(--cobalt); font-weight: 600; margin: 0 0 18px; font-size: 16px; }
+  .project p { margin: 0 0 18px; color: #2C313B; max-width: 48ch; }
+  .project ul.points { margin: 0 0 22px; padding: 0; list-style: none; }
+  .project ul.points li { padding-left: 22px; position: relative; margin-bottom: 8px; color: #2C313B; }
+  .project ul.points li::before { content: ""; position: absolute; left: 2px; top: 11px; width: 8px; height: 8px; border-radius: 2px; background: var(--cobalt); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips span { font-size: 13.5px; font-weight: 500; padding: 5px 11px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); color: var(--slate); }
+  .project .link { display: inline-block; margin-top: 20px; font-weight: 600; color: var(--cobalt); text-decoration: none; border-bottom: 1.5px solid currentColor; }
+  @media (max-width: 900px) { .project { grid-template-columns: 1fr; gap: 32px; } .project.flip .visual { order: 0; } }
+
+  .visual { border-radius: 24px; min-height: 380px; position: relative; overflow: hidden; }
+
+  /* gurukul visual */
+  .v-guru { background: var(--night); display: flex; justify-content: center; align-items: flex-end; gap: 16px; padding: 40px 24px 0; }
+  .v-guru img { width: 30%; max-width: 170px; border-radius: 18px 18px 0 0; display: block; box-shadow: 0 -10px 30px rgba(0,0,0,0.3); }
+  .v-guru img:nth-child(2) { width: 34%; max-width: 190px; }
+
+  /* hospital visual: a generic surgery calendar mock, no real data */
+  .v-hosp { background: #E6F2EF; padding: 32px; display: flex; align-items: center; justify-content: center; }
+  .cal { width: 100%; max-width: 380px; background: #fff; border-radius: 22px; padding: 22px; box-shadow: 0 20px 40px -20px rgba(15,99,87,0.35); }
+  .cal .top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px; }
+  .cal .top b { font-family: var(--display); font-size: 22px; letter-spacing: -0.01em; }
+  .cal .top span { font-size: 13px; color: var(--slate); }
+  .days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-bottom: 16px; }
+  .days i { font-style: normal; text-align: center; font-size: 13px; padding: 8px 0; border-radius: 10px; background: #F2F5F4; color: var(--slate); }
+  .days i.on { background: #0F6357; color: #fff; font-weight: 600; }
+  .days i.dot { position: relative; }
+  .days i.dot::after { content: ""; position: absolute; bottom: 3px; left: 50%; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: #0F6357; }
+  .slot { display: flex; gap: 12px; align-items: center; padding: 11px 12px; border-radius: 14px; border: 1px solid #E3EAE8; margin-bottom: 8px; font-size: 14px; }
+  .slot .t { font-weight: 600; width: 52px; color: #0F6357; }
+  .slot .w { flex: 1; line-height: 1.3; }
+  .slot .w small { display: block; color: var(--slate); font-size: 12.5px; }
+  .slot em { font-style: normal; font-size: 12px; padding: 3px 8px; border-radius: 999px; background: #FFF3DC; color: #8A5A00; font-weight: 600; }
+  .remind { margin-top: 12px; display: flex; gap: 10px; align-items: center; background: var(--ink); color: #fff; border-radius: 14px; padding: 12px 14px; font-size: 13.5px; }
+  .remind svg { flex: none; }
+
+  /* agents visual */
+  .v-agents { background: var(--ink); padding: 28px; }
+  .v-agents svg { width: 100%; height: auto; display: block; }
+
+  /* small projects */
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 24px; }
+  .mini { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 32px; }
+  .mini h3 { font-family: var(--display); font-size: 26px; letter-spacing: -0.02em; margin: 0 0 4px; }
+  .mini .kind { color: var(--cobalt); font-weight: 600; margin: 0 0 14px; font-size: 15px; }
+  .mini p { margin: 0 0 18px; color: #2C313B; }
+  .badge { display: inline-block; background: var(--cobalt-soft); color: #1F33C7; font-weight: 600; font-size: 14px; padding: 6px 12px; border-radius: 10px; margin-bottom: 16px; }
+  @media (max-width: 760px) { .duo { grid-template-columns: 1fr; } }
+
+  /* services */
+  .services { background: var(--card); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .svc { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border: 1px solid var(--line); border-radius: 22px; overflow: hidden; }
+  .svc div { padding: 32px; border-right: 1px solid var(--line); }
+  .svc div:last-child { border-right: 0; }
+  .svc h3 { font-family: var(--display); font-size: 22px; margin: 0 0 10px; letter-spacing: -0.01em; }
+  .svc p { margin: 0; color: var(--slate); font-size: 16px; }
+  @media (max-width: 860px) { .svc { grid-template-columns: 1fr; } .svc div { border-right: 0; border-bottom: 1px solid var(--line); } .svc div:last-child { border-bottom: 0; } }
+
+  /* about + contact */
+  .about .wrap { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 56px; }
+  .about h2 { font-family: var(--display); font-size: clamp(32px, 4.4vw, 48px); letter-spacing: -0.03em; line-height: 1.05; margin: 0; }
+  .about p { margin: 0 0 16px; color: #2C313B; font-size: 18px; }
+  @media (max-width: 860px) { .about .wrap { grid-template-columns: 1fr; gap: 24px; } }
+
+  .contact { background: var(--cobalt); color: #fff; border-radius: 28px; padding: 64px 48px; margin: 0 24px 64px; }
+  .contact h2 { font-family: var(--display); font-size: clamp(34px, 5vw, 60px); letter-spacing: -0.03em; line-height: 1; margin: 0 0 18px; max-width: 16ch; }
+  .contact p { font-size: 19px; max-width: 46ch; margin: 0 0 32px; color: #DCE2FF; }
+  .contact .btn.primary { background: #fff; color: var(--cobalt); }
+  .contact .btn.ghost { background: transparent; border-color: rgba(255,255,255,0.45); color: #fff; }
+  .contact .btn.ghost:hover { border-color: #fff; }
+  @media (min-width: 1168px) { .contact { max-width: 1120px; margin: 0 auto 64px; } }
+  .hero { overflow-x: clip; }
+  @media (max-width: 600px) { .v-hosp { padding: 16px; } .cal { padding: 16px; } .slot { gap: 8px; } .slot .t { width: 44px; } .contact { padding: 48px 24px; margin: 0 16px 48px; } }
+  footer { padding: 0 0 48px; color: var(--slate); font-size: 14px; }
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">Prayuj Mhaske</a>
+    <ul>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#about">About</a></li>
+    </ul>
+    <a class="cta" href="#contact">Hire me</a>
+  </div>
+</nav>
+
+<main id="top">
+  <header class="hero">
+    <div class="wrap">
+      <div>
+        <h1>I build apps that real businesses run on. <span class="soft">And AI agents that do the busywork.</span></h1>
+        <p class="lede">Freelance app developer and AI automation builder from Mumbai. I design, build and ship the whole thing, from the first screen to the store.</p>
+        <div class="actions">
+          <a class="btn primary" href="#work">See my work</a>
+          <a class="btn ghost" href="https://github.com/prayujmhaske-cpu">GitHub</a>
+        </div>
+        <div class="facts">
+          <div><strong>2</strong>client apps built</div>
+          <div><strong>13</strong>AI agents on local AI</div>
+          <div><strong>iOS + Android</strong>from one codebase</div>
+        </div>
+      </div>
+      <div class="stack" aria-hidden="true">
+        <div class="phone a"><img src="assets/gurukul-03-students.jpg" alt="" /></div>
+        <div class="phone b"><img src="assets/gurukul-02-guru-home.jpg" alt="" /></div>
+        <div class="tag"><b>Gurukul – Music School</b>Fees, classes and events in one app</div>
+      </div>
+    </div>
+  </header>
+
+  <section id="work">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Selected work</h2>
+        <p>Apps for real clients, plus the tools I built for myself.</p>
+      </div>
+
+      <article class="project">
+        <div class="visual v-hosp" aria-hidden="true">
+          <div class="cal">
+            <div class="top"><b>December</b><span>Surgery calendar</span></div>
+            <div class="days"><i>14</i><i class="dot">15</i><i>16</i><i class="on">17</i><i class="dot">18</i><i>19</i><i class="dot">20</i></div>
+            <div class="slot"><span class="t">09:00</span><span class="w">Lap cholecystectomy<small>Major, GA, 90 min</small></span><em>Scheduled</em></div>
+            <div class="slot"><span class="t">11:30</span><span class="w">Hernia repair<small>Major, SA, 60 min</small></span><em>Scheduled</em></div>
+            <div class="remind">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+              Reminder sent at 8 PM: 2 follow-ups due tomorrow
+            </div>
+          </div>
+        </div>
+        <div>
+          <h3>Surgery Scheduler</h3>
+          <p class="kind">Client app for a hospital in Pune</p>
+          <p>A surgeon needed one place where his team can see every upcoming operation and never miss a post-op follow-up. I designed and built it.</p>
+          <ul class="points">
+            <li>Surgery calendar with procedure, anaesthesia type and duration</li>
+            <li>Follow-ups created automatically after each surgery</li>
+            <li>Reminder at 8 PM the evening before every follow-up</li>
+            <li>Roles for doctors and assistants, login by email or mobile number</li>
+            <li>Android app for the team, iPhone version next</li>
+          </ul>
+          <div class="chips"><span>React Native</span><span>Expo</span><span>Supabase</span><span>Postgres</span><span>EAS Build</span></div>
+        </div>
+      </article>
+
+      <article class="project flip">
+        <div class="visual v-guru">
+          <img src="assets/gurukul-01-welcome.jpg" alt="Gurukul welcome screen in English, Marathi and Hindi" loading="lazy" />
+          <img src="assets/gurukul-02-guru-home.jpg" alt="Guru home with classes today and fees collected" loading="lazy" />
+          <img src="assets/gurukul-05-events.jpg" alt="Events with seats booked and entry fees" loading="lazy" />
+        </div>
+        <div>
+          <h3>Gurukul – Music School</h3>
+          <p class="kind">App for an Indian classical music school</p>
+          <p>One app with two views. The Guru runs the school, students follow their classes, fees and daily riyaz.</p>
+          <ul class="points">
+            <li>Fee tracking with paid, due and expired, and WhatsApp reminders in one tap</li>
+            <li>Per-student timings, attendance with QR check-in</li>
+            <li>Concerts and workshops with seats, sponsors and entry fees</li>
+            <li>English, Marathi and Hindi, with a built-in AI assistant</li>
+          </ul>
+          <div class="chips"><span>React Native</span><span>Expo Router</span><span>TypeScript</span><span>Supabase</span></div>
+          <a class="link" href="https://github.com/prayujmhaske-cpu/gurukul-music-school">View the code</a>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="visual v-agents" aria-hidden="true">
+          <svg viewBox="0 0 480 380" font-family="Instrument Sans, system-ui, sans-serif">
+            <defs>
+              <style>.n{fill:#1F2430;stroke:#3A4254}.l{stroke:#3A4254;stroke-width:1.5;fill:none}.h{stroke:#2F4BFF;stroke-width:2;fill:none}.tx{fill:#E8ECF4;font-size:13px;font-weight:600}.sb{fill:#8D95A8;font-size:11px}</style>
+            </defs>
+            <path class="h" d="M240 190 L110 70"/><path class="h" d="M240 190 L370 70"/><path class="h" d="M240 190 L80 200"/><path class="h" d="M240 190 L400 200"/><path class="h" d="M240 190 L130 320"/><path class="h" d="M240 190 L350 320"/>
+            <g><rect class="n" x="160" y="160" width="160" height="60" rx="14" style="fill:#2F4BFF;stroke:#2F4BFF"/><text class="tx" x="240" y="186" text-anchor="middle" style="fill:#fff">Morning Briefing</text><text class="sb" x="240" y="204" text-anchor="middle" style="fill:#DCE2FF">links every agent</text></g>
+            <g><rect class="n" x="40" y="40" width="140" height="56" rx="12"/><text class="tx" x="110" y="64" text-anchor="middle">Client Finder</text><text class="sb" x="110" y="81" text-anchor="middle">20 cities, nightly</text></g>
+            <g><rect class="n" x="300" y="40" width="140" height="56" rx="12"/><text class="tx" x="370" y="64" text-anchor="middle">Inbox Assistant</text><text class="sb" x="370" y="81" text-anchor="middle">sorts and drafts</text></g>
+            <g><rect class="n" x="10" y="172" width="120" height="56" rx="12"/><text class="tx" x="70" y="196" text-anchor="middle">Content</text><text class="sb" x="70" y="213" text-anchor="middle">daily posts</text></g>
+            <g><rect class="n" x="350" y="172" width="120" height="56" rx="12"/><text class="tx" x="410" y="196" text-anchor="middle">Marketing</text><text class="sb" x="410" y="213" text-anchor="middle">weekly plan</text></g>
+            <g><rect class="n" x="60" y="292" width="140" height="56" rx="12"/><text class="tx" x="130" y="316" text-anchor="middle">YouTube SEO</text><text class="sb" x="130" y="333" text-anchor="middle">competitor research</text></g>
+            <g><rect class="n" x="280" y="292" width="140" height="56" rx="12"/><text class="tx" x="350" y="316" text-anchor="middle">YouTube Comments</text><text class="sb" x="350" y="333" text-anchor="middle">replies you approve</text></g>
+          </svg>
+        </div>
+        <div>
+          <h3>AI Agent Team</h3>
+          <p class="kind">My own automation system, built on n8n</p>
+          <p>Eight agents that help run my freelance business while I'm at college. Everything uses free tools and local AI, so it costs nothing to run.</p>
+          <ul class="points">
+            <li>Finds businesses from OpenStreetMap and writes a first message for each</li>
+            <li>Sorts my Gmail, drafts replies to clients and sends a 9 PM digest</li>
+            <li>YouTube title, description and tag ideas from top competitor videos</li>
+            <li>Five demo agents for clients: invoice reading, IT ticket triage, insurance claims, candidate screening and customer support</li>
+          </ul>
+          <div class="chips"><span>n8n</span><span>Ollama</span><span>Llama 3.2</span><span>Qwen2.5-VL</span><span>Gmail API</span><span>YouTube Data API</span></div>
+        </div>
+      </article>
+
+      <div class="duo">
+        <article class="mini">
+          <span class="badge">Hackathon finalist</span>
+          <h3>CuraAI</h3>
+          <p class="kind">Health and fitness companion for iPhone</p>
+          <p>Imports Apple Health data, tracks activity and heart health, and answers health questions with a local AI model. Reached the final round of NK-DAC Hackathon 1.0.</p>
+          <div class="chips"><span>SwiftUI</span><span>Flask</span><span>SQLite</span><span>Ollama</span></div>
+        </article>
+        <article class="mini">
+          <span class="badge">Voice AI</span>
+          <h3>Jarvis &amp; Friday</h3>
+          <p class="kind">Voice assistants for my Mac</p>
+          <p>Wakes on "Hey Jarvis", listens, sees through the camera and controls the computer and smart home. Hand gestures work too. Runs on local AI.</p>
+          <div class="chips"><span>Python</span><span>faster-whisper</span><span>OpenCV</span><span>MediaPipe</span><span>Home Assistant</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="services" id="services">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>What I can build for you</h2>
+        <p>For clinics, schools, coaching classes, shops and small teams.</p>
+      </div>
+      <div class="svc">
+        <div><h3>Mobile apps</h3><p>Custom iPhone and Android apps with login, a live database and reminders. Designed to look good and stay simple.</p></div>
+        <div><h3>AI automation</h3><p>Agents that read email, sort enquiries, find leads and draft replies, so your team spends less time on routine work.</p></div>
+        <div><h3>AI assistants</h3><p>A chat assistant that answers your customers 24/7 from your own information, on WhatsApp or your website.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="wrap">
+      <h2>About me</h2>
+      <div>
+        <p>I'm Prayuj, a first-year BSc Computer Science (AI &amp; ML) student at Nagindas Khandwala College, Mumbai.</p>
+        <p>I work as both developer and designer: I talk to the client, design the screens, build the app and the backend, and ship it to their phones. I like free and local tools, so my clients don't pay for software they don't need.</p>
+        <p>Right now I'm taking freelance projects alongside college.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <h2>Have an idea for an app or automation?</h2>
+    <p>Tell me what slows your business down. I'll reply with how I'd solve it.</p>
+    <div class="actions">
+      <a class="btn primary" href="mailto:prayujmhaske@gmail.com">Email me</a>
+      <a class="btn ghost" href="https://github.com/prayujmhaske-cpu">GitHub</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© 2026 Prayuj Mhaske</div>
+</footer>
+
+<script>
+  const nav = document.getElementById('nav');
+  const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 8);
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+</script>
+</body>
+</html>
